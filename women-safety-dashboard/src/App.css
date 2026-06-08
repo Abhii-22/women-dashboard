@@ -1,0 +1,463 @@
+/* --- Global Resets & App Containers --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.app-container {
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.safe-mode {
+  background-color: #0f172a; /* Slate 900 */
+  color: #f1f5f9;
+}
+
+.emergency-mode {
+  background-color: #450a0a; /* Red 950 */
+  color: #fef2f2;
+}
+
+/* --- Header Styling --- */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-b: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.emergency-mode .app-header {
+  background-color: rgba(69, 10, 10, 0.6);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-icon-box {
+  background-color: #4f46e5;
+  color: #ffffff;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+}
+
+.emergency-mode .logo-icon-box {
+  background-color: #ef4444;
+  animation: pulse 2s infinite;
+}
+
+.header-logo h1 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.accent-text {
+  color: #818cf8;
+}
+
+.header-logo p {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.emergency-mode .status-badge {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.3);
+  animation: pulse 1.5s infinite;
+}
+
+.status-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: #34d399;
+}
+
+.emergency-mode .status-dot {
+  background-color: #f87171;
+}
+
+/* --- Layout Grid --- */
+.dashboard-grid {
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 960px) {
+  .dashboard-grid {
+    grid-template-columns: 350px 1fr;
+  }
+}
+
+.control-column, .telemetry-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* --- Core Card Components --- */
+.card {
+  background-color: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+}
+
+.card-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* --- SOS Button Section --- */
+.console-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.sos-btn {
+  width: 12rem;
+  height: 12rem;
+  border-radius: 50%;
+  border: 8px solid #0f172a;
+  outline-width: 4px;
+  outline-style: solid;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, outline-color 0.3s ease;
+}
+
+.sos-btn:active {
+  transform: scale(0.96);
+}
+
+.sos-btn.trigger {
+  background: linear-gradient(135deg, #dc2626, #f43f5e);
+  outline-color: rgba(220, 38, 38, 0.25);
+  box-shadow: 0 20px 25px -5px rgba(220, 38, 38, 0.15);
+}
+
+.sos-btn.trigger svg {
+  animation: bounce 2s infinite;
+}
+
+.sos-btn.safe {
+  background: linear-gradient(135deg, #059669, #14b8a6);
+  outline-color: rgba(5, 150, 105, 0.25);
+  box-shadow: 0 20px 25px -5px rgba(5, 150, 105, 0.15);
+  animation: pulse 2s infinite;
+}
+
+.card-help-text {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 1.25rem;
+  line-height: 1.4;
+}
+
+/* --- Contact Configuration Forms --- */
+.contact-display-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(15, 23, 42, 0.4);
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.contact-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.contact-icon {
+  color: #818cf8;
+  background-color: rgba(79, 70, 229, 0.1);
+  padding: 0.4rem;
+  border-radius: 0.5rem;
+  display: flex;
+}
+
+.contact-info label {
+  display: block;
+  font-size: 0.65rem;
+  color: #64748b;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.contact-value {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #e2e8f0;
+}
+
+.edit-btn, .cancel-btn {
+  background: transparent;
+  border: none;
+  color: #818cf8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.custom-input {
+  width: 100%;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+  padding: 0.65rem 1rem;
+  color: #ffffff;
+  font-size: 0.85rem;
+}
+
+.custom-input:focus {
+  outline: none;
+  border-color: #4f46e5;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.save-btn {
+  flex: 1;
+  background-color: #4f46e5;
+  color: #ffffff;
+  border: none;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* --- Telemetry Map Panels --- */
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.coordinates-readout {
+  font-family: monospace;
+  font-size: 0.7rem;
+  background-color: #0f172a;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  color: #94a3b8;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mock-map-sandbox {
+  height: 16rem;
+  background-color: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 0.75rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.map-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, #1e293b 1px, transparent 1px), linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  opacity: 0.25;
+}
+
+.radar-sweep-line {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-left: 1px solid rgba(239, 68, 68, 0.2);
+  left: 50%;
+  top: 0;
+  transform-origin: center;
+  animation: spin 5s linear infinite;
+}
+
+/* Location Marker Target */
+.map-target-marker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.marker-core {
+  background-color: #4f46e5;
+  color: #ffffff;
+  padding: 0.65rem;
+  border-radius: 50%;
+  border: 2px solid #818cf8;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 10;
+}
+
+.emergency-mode .marker-core {
+  background-color: #dc2626;
+  border-color: #f87171;
+}
+
+.ping-ring {
+  position: absolute;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: #4f46e5;
+  opacity: 0.4;
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.emergency-mode .ping-ring {
+  background-color: #dc2626;
+}
+
+.marker-label {
+  margin-top: 0.5rem;
+  font-family: monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  background-color: rgba(15, 23, 42, 0.9);
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.25rem;
+  border: 1px solid #334155;
+  color: #cbd5e1;
+}
+
+.map-footer-overlay {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  font-family: monospace;
+  font-size: 0.65rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.map-footer-overlay svg {
+  color: #10b981;
+}
+
+/* --- System Log Output Console --- */
+.log-console-box {
+  background-color: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  height: 12rem;
+  overflow-y: auto;
+  font-family: monospace;
+  font-size: 0.75rem;
+}
+
+.log-row {
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.log-time {
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.log-text.status-danger { color: #f87171; font-weight: bold; }
+.log-text.status-warning { color: #fbbf24; }
+.log-text.status-success { color: #34d399; }
+.log-text.status-info { color: #94a3b8; }
+
+/* --- Keyframe Animations --- */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(-5%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
